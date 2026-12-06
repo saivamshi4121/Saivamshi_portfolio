@@ -1,0 +1,23 @@
+export const contactCopy = {
+  label: "04 · Contact",
+  heading: "Let's make",
+  emphasis: "something.",
+  fields: { name: "Name", email: "Email", message: "Message" },
+  submit: "Send message",
+  sending: "Sending…",
+  thanks: "Thanks for getting in touch.",
+  another: "Send another",
+  copy: "Copy email",
+  copied: "Email copied.",
+  copyFailed: "Could not copy the email address.",
+  subject: "Portfolio contact",
+  errors: {
+    name: "Enter a name between 2 and 80 characters.",
+    email: "Enter a valid email address.",
+    message: "Enter a message between 10 and 2,000 characters.",
+    invalid: "Check the contact form fields and try again.",
+    malformed: "Send a valid JSON request.",
+    limited: "Too many messages. Please try again later.",
+    unavailable: "Message delivery is temporarily unavailable. Please try again later.",
+  },
+};

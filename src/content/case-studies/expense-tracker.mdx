@@ -1,0 +1,29 @@
+﻿---
+title: "Expense Tracker"
+tagline: "An Android expense tracker that brings cash, digital payments, and daily closeout into one workflow."
+summary: "A React Native app for recording expenses, reviewing detected payments, and comparing expected cash with the amount counted at the end of the day."
+---
+
+## Capture an expense
+
+The ledger records an amount, category, payment method, date, and optional note. It separates cash from digital payments and lets people filter expenses by category, payment method, or date range.
+
+For quick cash entries on Android, speech recognition turns a spoken expense into a draft. The amount and other details can be edited before saving.
+
+## Review digital payments
+
+With optional Android notification access, a native listener checks supported payment notifications and queues possible transactions. Each candidate can be reviewed, categorized, accepted, or ignored. Accepted entries can inform future merchant category suggestions.
+
+<Decision>
+  The app keeps detected payments and spoken expenses out of the ledger until the user confirms them. Both inputs can be incomplete or misread, so the review step lets the person recording the expense correct the details before saving.
+</Decision>
+
+## Close the day
+
+The cash wallet calculates an expected balance from the starting amount and recorded cash spending. Daily Closing brings together cash spending, digital spending, and the expected balance. A physical cash count can then be compared with that balance and any discrepancy recorded for follow-up.
+
+## How it works
+
+The app uses React Native, Expo Router, and TypeScript. Custom Kotlin modules provide notification listening and speech recognition on Android. SQLite stores expense and closeout records on the device, while Supabase Auth handles account sessions.
+
+[Project documentation on GitHub](https://github.com/saivamshi4121/Expense_tracker#readme)

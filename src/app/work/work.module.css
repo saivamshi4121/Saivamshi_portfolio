@@ -1,0 +1,269 @@
+.shell {
+  --work-gutter: clamp(1rem, 4.5vw, 4rem);
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: clamp(2.75rem, 8svh, 6.5rem) max(var(--work-gutter), env(safe-area-inset-right))
+    max(clamp(3rem, 8svh, 6rem), env(safe-area-inset-bottom)) max(var(--work-gutter), env(safe-area-inset-left));
+}
+
+.intro {
+  margin-bottom: clamp(1.25rem, 4svh, 3rem);
+}
+
+.intro > p {
+  margin-bottom: clamp(0.75rem, 2svh, 1.5rem);
+  color: var(--muted);
+  font: 0.75rem/1.5 var(--font-mono), monospace;
+  letter-spacing: 0.08em;
+}
+
+.intro h1,
+.detail h1 {
+  font-size: clamp(2.5rem, 7vw, 6.5rem);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+}
+
+.intro h1 em {
+  color: var(--accent-text); text-decoration: var(--accent-text-decoration) 1px var(--accent); text-underline-offset: 0.18em;
+}
+
+.controls {
+  position: sticky;
+  z-index: 5;
+  top: var(--header-height);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.filters {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filters button,
+.counter {
+  color: var(--muted);
+  font: 0.75rem/1.4 var(--font-mono), monospace;
+  white-space: nowrap;
+}
+
+.filters button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border-bottom: 1px solid transparent;
+  padding-inline: clamp(0.5rem, 1.2vw, 0.875rem);
+}
+
+.filters button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.filters button:focus-visible {
+  color: var(--text);
+  outline-offset: -3px;
+}
+
+.counter {
+  padding-inline-end: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.list {
+  position: relative;
+}
+
+.item {
+  border-bottom: 1px solid var(--border);
+}
+
+.frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: clamp(0.5rem, 1.5vw, 1.25rem);
+  padding: clamp(1rem, 2.8vw, 2rem) clamp(0.75rem, 1.8vw, 1.25rem);
+}
+
+.number {
+  grid-column: 1;
+  color: var(--muted);
+  font: 300 clamp(2rem, 4vw, 3.75rem)/1 var(--font-display), serif;
+}
+
+.frameCopy,
+.frame > .exif {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.frameCopy h2 {
+  font-size: clamp(1.65rem, 3.6vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.frameCopy p,
+.detail > p {
+  max-width: 48ch;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.exif {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--text);
+  font: 0.75rem/1.45 var(--font-mono), monospace;
+}
+
+.exif > div {
+  display: grid;
+  grid-template-columns: 5ch minmax(0, 1fr);
+  gap: 1ch;
+}
+
+.exif dt {
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.exif dd {
+  overflow-wrap: anywhere;
+}
+
+.arrow {
+  grid-area: 1 / 2;
+  color: var(--accent-text); text-decoration: var(--accent-text-decoration) 1px var(--accent); text-underline-offset: 0.18em;
+}
+
+.frame:active,
+.frame:focus-visible {
+  background: var(--surface);
+}
+
+.frame:focus-visible {
+  outline-offset: -2px;
+}
+
+.frame:focus-visible .number {
+  color: var(--accent-text); text-decoration: var(--accent-text-decoration) 1px var(--accent); text-underline-offset: 0.18em;
+}
+
+.detail {
+  display: grid;
+  justify-items: start;
+  gap: clamp(0.75rem, 3vw, 2rem);
+}
+
+.detail ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.detail a {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (min-width: 48rem) {
+  .frame {
+    width: calc(100% - 12px);
+    grid-template-columns: minmax(3rem, 0.55fr) minmax(0, 3fr) minmax(0, 1.65fr) auto;
+    align-items: center;
+  }
+
+  .frameCopy {
+    grid-column: 2;
+  }
+
+  .frame > .exif {
+    grid-column: 3;
+  }
+
+  .arrow {
+    grid-area: 1 / 4;
+  }
+
+  .frame:focus-visible {
+    transform: translateX(12px);
+  }
+
+  .frame:focus-visible .arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .filters button:hover {
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .frame:hover {
+    background: var(--surface);
+  }
+
+  .frame:hover .number {
+    color: var(--accent-text); text-decoration: var(--accent-text-decoration) 1px var(--accent); text-underline-offset: 0.18em;
+  }
+}
+
+@media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+  .frame:hover {
+    transform: translateX(12px);
+  }
+
+  .frame:hover .arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frame,
+  .arrow {
+    transition: transform 220ms ease-out, background-color 180ms ease-out;
+  }
+
+  .item[data-entering] {
+    animation: enter-frame 380ms ease-out both;
+  }
+}
+
+@keyframes enter-frame {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame:hover,
+  .frame:focus-visible,
+  .frame:hover .arrow,
+  .frame:focus-visible .arrow {
+    transform: none;
+  }
+}

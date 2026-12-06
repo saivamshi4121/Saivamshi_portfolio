@@ -1,0 +1,23 @@
+﻿---
+title: "LearnOrbit"
+tagline: "A learning platform with AI-assisted course authoring, discovery feeds, and progress tracking."
+summary: "LearnOrbit connects instructor authoring tools with a discovery feed for students. Gemini drafts course outlines and quizzes, while students can explore courses and blogs, follow playlists, and track progress."
+---
+
+## Author courses and assessments
+
+Instructors can start with a topic and ask Gemini for a course outline or a quiz draft. The curriculum manager gives instructors a place to organize lessons and modules and manage course materials.
+
+## Discover and follow learning paths
+
+Students can browse courses and blog posts through a feed, follow curated series or playlists, and check course progress. The platform also includes event discovery and an administrator dashboard for user management and engagement insights.
+
+<Decision>
+  LearnOrbit keeps AI-generated outlines and quizzes in the authoring workflow. The generated draft gives instructors a starting point, and the curriculum tools provide a place to turn that draft into a structured course.
+</Decision>
+
+## How it works
+
+The frontend uses Next.js, React, and TypeScript, with Tailwind CSS and Radix UI for the interface. A separate Express API runs on Node.js and uses Prisma with PostgreSQL. BullMQ and Redis handle background work such as email jobs. The Gemini integration supplies course and quiz drafts and supports analysis in the administrator dashboard.
+
+[Project documentation on GitHub](https://github.com/saivamshi4121/learnorbit#readme)

@@ -1,0 +1,211 @@
+:global(html):has(.sheet[open]),
+:global(body):has(.sheet[open]) {
+  overflow: hidden;
+}
+
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: calc(100dvh - max(8px, env(safe-area-inset-top)));
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 12px 12px 0 0;
+  background: var(--bg);
+  color: var(--text);
+  transform: translateY(var(--share-drag, 0));
+}
+
+.sheet::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+.content {
+  display: grid;
+  gap: clamp(8px, 2vw, 16px);
+  padding: 0 max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+
+.handle {
+  display: grid;
+  height: 44px;
+  margin-bottom: -8px;
+  place-items: center;
+  touch-action: none;
+  cursor: grab;
+}
+
+.handle::before {
+  width: 40px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--muted);
+  content: "";
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.heading h2 {
+  margin: 0;
+  font: 300 clamp(1.5rem, 4vw, 2rem)/1.1 var(--font-display);
+}
+
+.content button {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: 500 0.75rem/1.3 var(--font-mono);
+}
+
+.content button:active {
+  opacity: 0.8;
+}
+
+.scope {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.scope button {
+  flex: 1;
+  border-color: transparent;
+}
+
+.scope button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.print {
+  padding: 4px 8px 12px;
+  overflow: hidden;
+}
+
+.card {
+  width: min(100%, clamp(14rem, 36dvh, 19rem));
+  margin: 0 auto;
+  padding: 16px 16px clamp(24px, 4vw, 40px);
+  border-radius: 3px;
+  background-color: #F3EFE6;
+  background-image: repeating-linear-gradient(113deg, transparent 0 3px, rgb(23 21 15 / 2%) 4px, transparent 5px);
+  box-shadow: 0 5px 12px rgb(0 0 0 / 24%);
+  color: #17150F;
+  text-align: center;
+}
+
+.viewfinder {
+  position: relative;
+  width: min(100%, 12rem);
+  margin-inline: auto;
+  padding: 4px;
+  background:
+    linear-gradient(#A8650A, #A8650A) top left / 12px 2px,
+    linear-gradient(#A8650A, #A8650A) top left / 2px 12px,
+    linear-gradient(#A8650A, #A8650A) top right / 12px 2px,
+    linear-gradient(#A8650A, #A8650A) top right / 2px 12px,
+    linear-gradient(#A8650A, #A8650A) bottom left / 12px 2px,
+    linear-gradient(#A8650A, #A8650A) bottom left / 2px 12px,
+    linear-gradient(#A8650A, #A8650A) bottom right / 12px 2px,
+    linear-gradient(#A8650A, #A8650A) bottom right / 2px 12px;
+  background-repeat: no-repeat;
+}
+
+.viewfinder svg {
+  display: block;
+  width: 100%;
+}
+
+.card figcaption {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.frame,
+.shortUrl,
+.link,
+.status {
+  font: 400 0.6875rem/1.4 var(--font-mono);
+}
+
+.caption {
+  font: 300 clamp(0.875rem, 2.5vw, 1rem)/1.25 var(--font-display);
+}
+
+.link,
+.status {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: grid;
+  gap: 8px;
+}
+
+.actions .primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--bg);
+}
+
+@media (min-width: 768px) {
+  .sheet {
+    inset: 0;
+    width: min(calc(100% - 48px), 32rem);
+    max-height: calc(100dvh - 48px);
+    margin: auto;
+    border-radius: 12px;
+    transform: none;
+  }
+
+  .content {
+    padding: 24px;
+  }
+
+  .handle {
+    display: none;
+  }
+
+  .actions {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open]:not([data-low-power]) .card {
+    animation: eject 580ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .sheet[open]:not([data-low-power]) .viewfinder::after {
+    position: absolute;
+    inset: 4px;
+    background: #17150F;
+    animation: develop 580ms ease-out both;
+    pointer-events: none;
+    content: "";
+  }
+}
+
+@keyframes eject {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes develop {
+  from, 25% { opacity: 1; }
+  to { opacity: 0; }
+}

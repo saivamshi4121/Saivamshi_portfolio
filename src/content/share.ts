@@ -1,0 +1,28 @@
+import { name, preview } from "./site";
+
+export const shareCopy = {
+  title: "Print this frame",
+  share: "Share",
+  pageAction: "Share this page",
+  projectAction: "Share this project",
+  photoAction: "Share this photo",
+  close: "Close share sheet",
+  scope: "Link destination",
+  page: "This page",
+  home: "Home",
+  frame: `FRAME 01 · ${preview.label}`,
+  caption: `${name} · Software Engineer & Photographer`,
+  shareTitle: preview.metadataTitle,
+  shareText: `${name} — Software Engineer & Photographer`,
+  qrLabel: (url: string) => `QR code linking to ${url}`,
+  copy: "Copy link",
+  copied: "Copied ✓",
+  copyFailed: "Could not copy the link.",
+  shareFailed: "Could not open the share menu.",
+  downloadCard: "Download card",
+  shareImage: "Share image",
+  saveQr: "Save QR",
+  downloadFailed: "Could not prepare the download.",
+  cardFilename: "sai-vamshi-frame.png",
+  qrFilename: "sai-vamshi-qr.png",
+};

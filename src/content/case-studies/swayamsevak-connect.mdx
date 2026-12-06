@@ -1,0 +1,28 @@
+﻿---
+title: "Swayamsevak Connect"
+tagline: "A community platform where members discover local branches, events and resources, and admins manage them."
+summary: "I built a web portal for members of the Rashtriya Swayamsevak Sangh to find local branches and participate in activities, with a separate workspace for administrators."
+---
+
+## What the platform does
+
+Members can look up nearby shakhas (local branches), contact or join a branch, browse events, RSVP, and find material in the resource library.
+
+<Tabs>
+  <Tab label="Member">
+    Members can use their dashboard to find events and branch information, then browse the resource library for reading, audio, or video.
+  </Tab>
+  <Tab label="Admin">
+    Administrators use a separate dashboard to manage members, branches, event listings, and library content.
+  </Tab>
+</Tabs>
+
+## How it was built
+
+I handled the design, React frontend, Express API, authentication, and deployment. The API runs on Node.js and stores data in MongoDB. The repository documents JWT authentication and a Render deployment.
+
+<Decision>
+  The platform uses separate dashboards for members and administrators. A member sees branch information and activities, while an administrator gets the controls needed to maintain the listings behind those screens.
+</Decision>
+
+[Source notes on GitHub](https://github.com/saivamshi4121/swayamsevak_connect_frontend#readme)

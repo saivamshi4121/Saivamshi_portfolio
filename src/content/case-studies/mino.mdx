@@ -1,0 +1,23 @@
+﻿---
+title: "Mino"
+tagline: "A Dynamic Island for Windows."
+summary: "Mino puts media, timers, focus sessions, and voice shortcuts in a small Windows overlay. It runs speech recognition on the device using a bundled Vosk model."
+---
+
+## An overlay that earns its space
+
+Mino sits at the top of the display and changes how much space it takes up. Ghost is a click-through glow when idle. Glance shows active media, a timer, or a focus session in a compact dock. Summon opens a larger view when the user activates voice or dwells near the top edge.
+
+<Decision>
+  Mino uses three presentation states so the overlay can stay available without occupying the same amount of screen space all day. The compact dock can also move away from the pointer, and fullscreen apps can hide it through a setting.
+</Decision>
+
+## Voice and Windows integration
+
+A wake word or hotkey can start listening. Commands can open apps, control media and volume, or start a timer or Pomodoro session. The bundled Vosk model processes speech locally. A web-search command opens the requested provider in the browser.
+
+## How it works
+
+Electron provides the desktop window, system tray, and preload bridge. React and TypeScript power the interface, XState manages interaction states, and Framer Motion animates the transitions. Vosk and WebAssembly handle local recognition, while Windows APIs and PowerShell support system actions.
+
+[GitHub releases](https://github.com/saivamshi4121/Mino/releases) · [Project documentation](https://github.com/saivamshi4121/Mino#readme)

@@ -1,0 +1,23 @@
+﻿---
+title: "OpsSage AI"
+tagline: "Turns fragmented incident data into insight by finding patterns, root causes and learning from past fixes."
+summary: "OpsSage AI brings incident history into one triage workflow. It combines keyword and semantic search with related-incident browsing, ranked root-cause hypotheses, and suggested runbook steps."
+---
+
+## Search across incident history
+
+Responders can start with a short description, such as a payment-processing timeout, and look for related records. The backend combines keyword matching with embedding similarity, while clustering groups incidents that share patterns. The interface links back to similar incidents so responders can inspect the records behind a suggestion.
+
+## Turn a search into a triage workflow
+
+The documented payment-timeout demo uses seeded incident data. Entering the timeout description brings up a detected pattern, possible causes in rank order, a proposed runbook, and links to previous incidents. The causes and steps are suggestions that responders can check against the incident records before acting.
+
+<Decision>
+  The demo can use a cached fallback analysis when Claude credentials are missing or an upstream call fails. That keeps the walkthrough usable while leaving live model output dependent on the configured service.
+</Decision>
+
+## How it works
+
+FastAPI handles ingestion, search, clustering, and analysis. The React and TypeScript frontend uses TanStack Query to retrieve results and Recharts to visualize clusters. Sentence Transformers produces embeddings, and Redis caches embeddings and analysis responses. The project uses SQLite for local development and documents PostgreSQL for deployment. Claude provides optional analysis and runbook generation.
+
+[Project documentation on GitHub](https://github.com/saivamshi4121/opssage_ai#readme)
