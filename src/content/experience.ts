@@ -64,7 +64,7 @@ export const experience: Experience[] = [
     role: "Algorand Blockchain Lead",
     start: "Apr 2024",
     end: "Aug 2025",
-    location: "[ADD]",
+    location: "Hyderabad",
     points: ["[ADD]"],
   },
   {
