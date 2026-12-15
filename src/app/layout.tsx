@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
 import Footer from "@/components/Footer";
+import CameraTransition from "@/components/CameraTransition";
 import Header from "@/components/Header";
 import PaletteLauncher from "@/components/PaletteLauncher";
 import { siteUrl } from "@/lib/seo";
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeProvider>
           <SmoothScroll>
             <Header />
+            <CameraTransition />
             <main id="main-content" className="site-main" tabIndex={-1}>
               {children}
             </main>

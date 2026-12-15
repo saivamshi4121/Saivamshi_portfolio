@@ -2,8 +2,33 @@
 
 import Link from "next/link";
 import { animate } from "framer-motion";
-import { useEffect, useRef } from "react";
-import { hero } from "@/content/site";
+import { useEffect, useRef, useState } from "react";
+import { hero, name } from "@/content/site";
+
+function Opening() {
+  const [take, setTake] = useState(0);
+  return (
+    <>
+      {take >= 0 && (
+        <button key={take} type="button" className="opening" aria-label="Skip introduction"
+          onClick={() => setTake(-1)}>
+          <svg viewBox="-160 -160 320 320" aria-hidden="true">
+            <circle r="149" fill="none" stroke="currentColor" strokeOpacity=".22" />
+            {Array.from({ length: 120 }, (_, i) => (
+              <path key={i} transform={`rotate(${i * 3})`} d={`M0 -144v${i % 10 ? 4 : 14}`}
+                stroke="currentColor" strokeOpacity={i % 10 ? .42 : 1} />
+            ))}
+            <path d="M-4 -125H4L0 -119Z" fill="currentColor" />
+          </svg>
+          <span className="opening-name">{name}</span>
+          <span className="opening-caption font-mono">Code &amp; Light</span>
+          <span className="opening-skip font-mono">Skip ↗</span>
+        </button>
+      )}
+      <button type="button" className="replay font-mono" onClick={() => setTake(value => value + 1)}>↻ Replay intro</button>
+    </>
+  );
+}
 
 function Reticle() {
   return (
@@ -173,6 +198,8 @@ export default function Hero() {
   }, []);
 
   return (
+    <div className="home-stage">
+    <Opening />
     <section ref={sectionRef} id="hero" className="hero" aria-labelledby="hero-title">
       <div className="hero-inner">
         <div className="hero-copy">
@@ -193,5 +220,6 @@ export default function Hero() {
         <p className="hero-scroll font-mono text-xs text-muted">{hero.scroll}</p>
       </div>
     </section>
+    </div>
   );
 }
